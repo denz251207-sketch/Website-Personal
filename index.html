@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="description" content="Pelajari dasar-dasar database, tabel, relasi, dan SQL lewat panduan interaktif untuk pemula.">
+  <title>DataDasar — Kenalan dengan Database</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Navigasi utama">
+      <a class="brand" href="#beranda" aria-label="DataDasar, ke beranda">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>data<span class="brand-accent">dasar</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#pengertian">Pengertian</a>
+        <a href="#relasional">Struktur data</a>
+        <a href="#sql">Kenalan dengan SQL</a>
+        <a class="nav-cta" href="#kuis">Coba kuis <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" id="beranda">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> PANDUAN PEMULA · 5 MENIT</div>
+        <h1>Semua data punya<br>tempat <span class="highlight">pulang.</span></h1>
+        <p class="hero-description">Kenalan dengan database—cara rapi untuk menyimpan, mengelola, dan menemukan kembali informasi.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#pengertian">Mulai belajar <span aria-hidden="true">↓</span></a>
+          <span class="read-time"><span aria-hidden="true">◷</span> Bacanya singkat, pahamnya lama</span>
+        </div>
+        <div class="hero-note">
+          <div class="avatar-stack" aria-hidden="true"><span>D</span><span>✦</span><span>+</span></div>
+          <span>Dirancang khusus untuk <strong>pemula</strong></span>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Ilustrasi database berisi tabel data siswa">
+        <div class="visual-orbit orbit-one"></div>
+        <div class="visual-orbit orbit-two"></div>
+        <div class="database-card">
+          <div class="db-card-top">
+            <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span>sekolah_db</span>
+            <span class="live-pill"><i></i> ONLINE</span>
+          </div>
+          <div class="db-table-head"><span>↳</span> siswa <span class="table-count">03 baris</span></div>
+          <div class="db-grid" aria-hidden="true">
+            <div class="db-cell db-column">id <span>PK</span></div>
+            <div class="db-cell db-column">nama</div>
+            <div class="db-cell db-column">kelas</div>
+            <div class="db-cell">001</div><div class="db-cell">Denniz</div><div class="db-cell">11 RPL</div>
+            <div class="db-cell">002</div><div class="db-cell">Ilham</div><div class="db-cell">12 RPL</div>
+            <div class="db-cell">003</div><div class="db-cell">M Daffa</div><div class="db-cell">11 RPL</div>
+          </div>
+          <div class="db-card-foot"><span><i></i> Tersimpan rapi</span><span>3 records</span></div>
+        </div>
+        <div class="floating-tag tag-table"><span>▦</span> Tabel</div>
+        <div class="floating-tag tag-key"><span>⌘</span> Relasi</div>
+        <div class="visual-caption">data terorganisir, hidup lebih simpel <span>✳</span></div>
+      </div>
+    </section>
+
+    <section class="intro-band">
+      <div class="container intro-inner">
+        <span class="intro-index">01 / KENALAN DULU</span>
+        <p>Bayangkan database seperti <strong>lemari arsip digital.</strong><br class="desktop-break"> Semua informasi punya tempat, label, dan cara untuk ditemukan.</p>
+        <span class="intro-spark" aria-hidden="true">✳</span>
+      </div>
+    </section>
+
+    <section class="section container" id="pengertian">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> DATABASE 101</div>
+          <h2>Jadi, database itu apa?</h2>
+        </div>
+        <p class="section-lead">Versi gampangnya: kumpulan data yang disimpan secara terstruktur supaya mudah diakses, dikelola, dan diperbarui.</p>
+      </div>
+      <div class="concept-grid">
+        <article class="concept-card concept-main">
+          <div class="concept-icon icon-lime" aria-hidden="true">▤</div>
+          <span class="card-label">ANALOGI SEDERHANA</span>
+          <h3>Seperti buku kontak,<br>tapi jauh lebih pintar.</h3>
+          <p>Kontak di ponsel menyimpan nama dan nomor. Database melakukan hal serupa—untuk data yang jauh lebih banyak dan beragam.</p>
+          <div class="mini-contact">
+            <div class="contact-avatar">D</div>
+            <div><strong>Denniz Alfarizzi</strong><span>denniz@email.com</span></div>
+            <span class="contact-check" aria-label="Tersimpan">✓</span>
+          </div>
+        </article>
+        <article class="concept-card">
+          <div class="concept-icon icon-peach" aria-hidden="true">↗</div>
+          <span class="card-label">KENAPA PENTING?</span>
+          <h3>Data nggak berantakan.</h3>
+          <p>Informasi terorganisir dalam satu tempat dan lebih mudah dicari kapan saja.</p>
+          <span class="card-number">01</span>
+        </article>
+        <article class="concept-card">
+          <div class="concept-icon icon-lavender" aria-hidden="true">⟳</div>
+          <span class="card-label">KENAPA PENTING?</span>
+          <h3>Gampang diperbarui.</h3>
+          <p>Tambah, ubah, atau hapus data tanpa harus membongkar semuanya.</p>
+          <span class="card-number">02</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="relational-section" id="relasional">
+      <div class="container">
+        <div class="section-heading relational-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> BENTUKNYA SEPERTI APA?</div>
+            <h2>Kenalan dengan tabel.</h2>
+          </div>
+          <p class="section-lead">Database relasional menyusun data dalam tabel—mirip spreadsheet, tapi bisa saling terhubung.</p>
+        </div>
+        <div class="table-demo-wrap">
+          <div class="table-demo">
+            <div class="table-toolbar">
+              <div class="table-title"><span class="table-icon">▦</span><strong>siswa</strong><span class="table-tag">TABEL</span></div>
+              <span class="row-total">3 baris <span aria-hidden="true">·</span> 3 kolom</span>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th><span class="key-label">PK</span> id</th><th>nama</th><th>kelas</th></tr></thead>
+                <tbody>
+                  <tr><td class="id-cell">001</td><td>Denniz Alfarizzi</td><td><span class="class-pill">11 RPL</span></td></tr>
+                  <tr><td class="id-cell">002</td><td>Ilham Firza</td><td><span class="class-pill class-blue">12 RPL</span></td></tr>
+                  <tr><td class="id-cell">003</td><td>M Daffa Widayu Hasmi</td><td><span class="class-pill">11 RPL</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-footer"><span><i></i> Contoh data siswa</span><span>+ Tambah baris</span></div>
+          </div>
+          <div class="table-notes">
+            <div class="table-note">
+              <span class="note-number">01</span>
+              <div><h3>Kolom = atribut</h3><p>Jenis informasi yang disimpan. Di sini: <strong>id, nama,</strong> dan <strong>kelas.</strong></p></div>
+            </div>
+            <div class="table-note">
+              <span class="note-number">02</span>
+              <div><h3>Baris = record</h3><p>Satu entri data lengkap. Satu baris mewakili satu orang siswa.</p></div>
+            </div>
+            <div class="table-note">
+              <span class="note-number">03</span>
+              <div><h3>Primary key = ID unik</h3><p>Penanda yang membedakan setiap baris. Nggak boleh ada yang sama.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="relation-tip"><span aria-hidden="true">✳</span><p><strong>Bonus:</strong> Tabel siswa bisa terhubung ke tabel nilai lewat <code>id_siswa</code>. Ini yang disebut relasi.</p></div>
+      </div>
+    </section>
+
+    <section class="section container sql-section" id="sql">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> SAATNYA NGOBROL DENGAN DATA</div>
+          <h2>Bahasa database: SQL.</h2>
+        </div>
+        <p class="section-lead">SQL (dibaca “es-kiu-el”) adalah bahasa untuk meminta sesuatu dari database. Contohnya?</p>
+      </div>
+      <div class="sql-playground">
+        <div class="sql-editor">
+          <div class="editor-top"><div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div><span>query.sql</span><button class="copy-button" type="button" id="copy-query" aria-label="Salin query SQL">Salin <span aria-hidden="true">▢</span></button></div>
+          <pre><code><span class="line-number">1</span> <span class="sql-keyword">SELECT</span> nama, kelas
+<span class="line-number">2</span> <span class="sql-keyword">FROM</span> siswa
+<span class="line-number">3</span> <span class="sql-keyword">WHERE</span> kelas = <span class="sql-string">'11 RPL'</span>;</code></pre>
+          <div class="editor-bottom"><span><i></i> SQL standar</span><span>3 baris · read-only</span></div>
+        </div>
+        <div class="sql-explanation">
+          <span class="ask-label"><span aria-hidden="true">↳</span> KIRA-KIRA ARTINYA</span>
+          <h3>“Tolong tampilkan nama dan kelas siswa yang duduk di kelas 11 RPL.”</h3>
+          <p>Perintah ini hanya membaca data—tidak mengubah atau menghapus apa pun.</p>
+          <div class="sql-legend">
+            <div><code>SELECT</code><span>data apa yang dicari</span></div>
+            <div><code>FROM</code><span>dari tabel mana</span></div>
+            <div><code>WHERE</code><span>dengan kondisi apa</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sql-commands">
+        <span class="commands-label">4 AKSI DASAR (CRUD)</span>
+        <div class="command-list">
+          <div><code class="cmd-create">CREATE</code><span>menambahkan data baru</span></div>
+          <div><code class="cmd-read">READ</code><span>membaca / melihat data</span></div>
+          <div><code class="cmd-update">UPDATE</code><span>memperbarui data yang ada</span></div>
+          <div><code class="cmd-delete">DELETE</code><span>menghapus data</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quiz-section" id="kuis">
+      <div class="container quiz-inner">
+        <div class="quiz-decoration" aria-hidden="true"><span>?</span><i>✳</i></div>
+        <div class="quiz-content">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> CEK PEMAHAMAN</div>
+          <h2>Siap jadi penjaga data?</h2>
+          <p class="quiz-question">Di tabel siswa, apa fungsi dari <code>id</code> yang unik?</p>
+          <div class="quiz-options" role="group" aria-label="Pilih jawaban kuis">
+            <button type="button" class="quiz-option" data-answer="wrong"><span>A</span> Menentukan warna tabel</button>
+            <button type="button" class="quiz-option" data-answer="correct"><span>B</span> Membedakan setiap record</button>
+            <button type="button" class="quiz-option" data-answer="wrong"><span>C</span> Menghitung jumlah kolom</button>
+          </div>
+          <p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
+        </div>
+        <div class="quiz-badge"><span>DATABASE</span><strong>101</strong><i>✳</i></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="#beranda">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>data<span class="brand-accent">dasar</span></span>
+      </a>
+      <p>Belajar sedikit. Paham banyak. <span aria-hidden="true">✳</span></p>
+      <a class="back-top" href="#beranda">Balik ke atas ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
